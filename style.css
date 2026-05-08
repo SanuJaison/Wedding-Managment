@@ -1,0 +1,116 @@
+* {
+  font-family: 'Playfair Display', serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+ 
+}
+
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 22s linear infinite;
+}
+
+.video-card video {
+  transition: transform 0.3s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.group:hover .hover-video {
+  transform: scale(1.02);
+}
+
+#popupModalToggle {
+  display: none;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+#popupModalToggle:checked~.modal-overlay {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal-card {
+  background: white;
+  max-width: 420px;
+  width: 90%;
+  border-radius: 1rem;
+  box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.35);
+  transform: scale(0.96);
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+#popupModalToggle:checked~.modal-overlay .modal-card {
+  transform: scale(1);
+}
+
+.close-modal-label {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fix-width-full {
+  width: 100%;
+}
+
+.partner-fix {
+  margin-top: 2rem;
+  position: relative;
+}
+
+.location-fix {
+  margin-bottom: 1rem;
+}
+
+label.btn-like {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.min-h-custom {
+  min-height: 24rem;
+}
+
+
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.group:hover .faq-content {
+  max-height: 200px;
+}
